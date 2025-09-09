@@ -35,11 +35,6 @@ class Gravity(ODE_RK4):
       self.d_min = []
       self.d_max = []
 
-
-      
-###########################################################################
-# COMPLETE THE CLASS FUNCTIONS BELOW
-###########################################################################
       
   def F(self,t,v):
       """ Equation to solve: 
@@ -61,7 +56,6 @@ class Gravity(ODE_RK4):
       return(np.array([x,dx,y,dy]))   
  
   def dist_2_reference(self):
-      #ADD YOUR CODE HERE
       z=self.V[0]; phi=self.V[2]; vz=self.V[1]; vphi=self.V[3]
       #spacecraft radius = self.r_0 + z, 
       #assigned each index of self.V to variable name for ease of use and consistency with essay
@@ -70,7 +64,7 @@ class Gravity(ODE_RK4):
              -2*self.r_0*(self.r_0+z)*math.cos(phi))
   
   def post_integration_step(self):
-      #ADD YOUR CODE HERE
+
       self.d_curr=self.dist_2_reference()
       if self.d_curr > self.d_last and self.d_last < self.d_butlast: #min point if both satisfied
           self.d_min.append([self.t_last,self.d_last]) #record min point by appending to d_min
@@ -82,7 +76,7 @@ class Gravity(ODE_RK4):
       pass
       
   def min_min(self,t_after=0):
-      #ADD YOUR CODE HERE
+
       d_min_min = np.array(self.d_min) #d_min_min is d_min compatible with numpy operations
       d_flat = d_min_min.flatten('F') #set to 1D array, first half t values, second half d values
       half_length = int(len(d_flat)/2)

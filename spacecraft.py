@@ -18,7 +18,7 @@ class Spacecraft(gr.Gravity):
               v[2] is phi
               v[3] is dphi/dt
           """
-          #ADD YOUR CODE HERE
+
           z=v[0]; phi=v[2]; vz=v[1]; vphi=v[3]
           
           x=vz
@@ -38,7 +38,7 @@ class Spacecraft(gr.Gravity):
           : param tmax : duration of integration
           : param dt : integration time step
         """
-        # ADD YOUR CODE HERE (store Fr,Ftheta, t_trust in class variables ...)
+
         self.Fr = Fr
         self.Ftheta = Ftheta
         self.t_thrust = t_thrust
