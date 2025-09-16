@@ -26,26 +26,27 @@ class CyclotronRK4(ode_rk4.ODE_RK4):
       self.E = self.dV/self.l # electric field between the Ds
       
   def F(self, t, v):
-      """ equation to solve: 
-          v: v[0]: x;  v[1]: y;  v[2]: vx;  v[3]: vy; 
-        : param t : current time 
-        : param v : current function as a vector
-        : return : Lorentz force
-      """
-      x= v[0]; y=v[1];  vx=v[2]; vy=v[3]
-      r = np.sqrt(x*x+y*y)
+    """ equation to solve: 
+        v: v[0]: x;  v[1]: y;  v[2]: vx;  v[3]: vy; 
+      : param t : current time 
+      : param v : current function as a vector
+      : return : Lorentz force
+    """
+    x= v[0]; y=v[1];  vx=v[2]; vy=v[3]
+    r = np.sqrt(x*x+y*y)
 
-      Bz = 0 # no field outside cyclotron
-      Ex = 0
-      Ey = 0
-      if(r < self.r_D):
-        Bz = self.B
-       
-      eq1 = vz # TO DO: equation for dx/dt
-      eq2 =  # vz_dot TO DO: equation for dy/dt
-      eq3 = vphi  # TO DO: equation for dvx/dt
-      eq4 =   # vphi_dot TO DO: equation for dvy/dt
-      return(np.array([eq1, eq2, eq3, eq4]))
+    Bz = 0 # no field outside cyclotron
+    Ex = 0
+    Ey = 0
+    if(r < self.r_D):
+      Bz = self.B
+    
+    eq1 = vz # TO DO: equation for dx/dt
+    eq2 =  # vz_dot TO DO: equation for dy/dt
+    eq3 = vphi  # TO DO: equation for dvx/dt
+    eq4 =   # vphi_dot TO DO: equation for dvy/dt
+  
+    return(np.array([eq1, eq2, eq3, eq4]))
 
 
   def draw_Ds(self):

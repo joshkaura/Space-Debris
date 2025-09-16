@@ -50,6 +50,8 @@ class Spacecraft(gr.Gravity):
         
         self.reset([z0,v_z0,phi0,v_phi0],dt) #contains initial values
         self.iterate(tmax) #iterate until tmax reached
+
+        print(self.min_min())
         
         return(self.min_min()) #returns [t_min, d_min] regarding path of spacecraft and debris
         

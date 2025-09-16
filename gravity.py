@@ -81,8 +81,12 @@ class Gravity(ODE_RK4):
       d_flat = d_min_min.flatten('F') #set to 1D array, first half t values, second half d values
       half_length = int(len(d_flat)/2)
       t_indexes = np.where(d_flat[0:half_length] >= t_after)[0] #finds indexes of t values after t_after
+      t_values = d_flat[t_indexes[0]:]
       d_values=d_flat[((t_indexes[0])+half_length):] #list of d's corresponding to t's after t_after
-      return(min(d_values)) #finds and returns minimum d value 
+      
+      min_val_index = np.argmin(d_values)
+
+      return(t_values[min_val_index], d_values[min_val_index]) #finds and returns minimum d value 
       
       pass
 

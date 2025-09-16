@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import sys
 
 x_off = -0.02        # to better center the spiral
-x0= -__XXX__ +x_off  # initial x position
+x0= -__XXX__ + x_off  # initial x position
 y0=0.0               # initial y position
 vx0=0.0              # initial speed along the x axis
 vy0= __VVV__         # initial speed along the y axis

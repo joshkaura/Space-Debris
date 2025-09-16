@@ -38,3 +38,5 @@ plt.ylabel('dens (kg/m^3)')
 
 plt.plot(h_vals,log_p_vals,'*',color='blue') 
 plt.plot(h_vals,log_p_vals,color='red')
+
+plt.waitforbuttonpress()
