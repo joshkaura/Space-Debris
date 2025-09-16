@@ -40,11 +40,17 @@ class CyclotronRK4(ode_rk4.ODE_RK4):
     Ey = 0
     if(r < self.r_D):
       Bz = self.B
+
+    if (abs(y) < self.l/2):
+      if (x > 0):
+        Ey = -self.E
+      elif (x < 0):
+        Ey = self.E
     
-    eq1 = vz # TO DO: equation for dx/dt
-    eq2 =  # vz_dot TO DO: equation for dy/dt
-    eq3 = vphi  # TO DO: equation for dvx/dt
-    eq4 =   # vphi_dot TO DO: equation for dvy/dt
+    eq1 = vx # TO DO: equation for dx/dt
+    eq2 = vy # vz_dot TO DO: equation for dy/dt
+    eq3 = self.qom * (Ex + vy * Bz)  # TO DO: equation for dvx/dt  # TO DO: equation for dvx/dt
+    eq4 = self.qom * (Ey - vx * Bz)  # TO DO: equation for dvy/dt # vphi_dot TO DO: equation for dvy/dt
   
     return(np.array([eq1, eq2, eq3, eq4]))
 
