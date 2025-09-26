@@ -62,9 +62,8 @@ class ODE_RK4:
 
   def post_integration_step(self):
       """ Executed at the end of each integration step, this can be used to
-          track some properties of the solution, like its minima or maxima 
-          for example.
-          It returns nothing and shold puts its result in some dedicated class 
+          track some properties of the solution, like its minima or maxima.
+          It returns nothing and should puts its result in some dedicated class 
           variables.
       """
       pass
@@ -76,7 +75,7 @@ class ODE_RK4:
         : param tmax   : integration upper bound
         : param fig_dt : interval between data point for figures (use dt if < 0)
       """
-       
+    
       if(fig_dt < 0) : fig_dt = self.dt*0.99 # save all data
       
       next_fig_t = self.t*(1-1e-15) # ensure we save the initial values
