@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+data/*
+!data/AthmDensity.csv
+runs/
+release-assets/
+*.mp4
+*.mov
+*.pt
+*.pth
