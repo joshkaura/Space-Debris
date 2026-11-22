@@ -43,7 +43,6 @@ class Gravity(ODE_RK4):
           v[2] is phi
           v[3] is dphi/dt
       """
-      #ADD YOUR CODE HERE
       z=v[0]; phi=v[2]; vz=v[1]; vphi=v[3]
       
       x=vz
