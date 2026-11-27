@@ -1,8 +1,10 @@
 
 import math
+
 import numpy as np
 
 from .ode_rk4 import ODE_RK4
+
 
 class Gravity(ODE_RK4):
   def __init__(self,V0=[0], dt=0.1, t0=0,h=0.0):
@@ -44,7 +46,7 @@ class Gravity(ODE_RK4):
           v[2] is phi
           v[3] is dphi/dt
       """
-      z=v[0]; phi=v[2]; vz=v[1]; vphi=v[3]
+      z=v[0]; vz=v[1]; vphi=v[3]
       
       x=vz
       dx=-((self.G)*(self.M_E))/((self.r_0+z)**2) \
@@ -56,12 +58,12 @@ class Gravity(ODE_RK4):
       return(np.array([x,dx,y,dy]))   
  
   def dist_2_reference(self):
-      z=self.V[0]; phi=self.V[2]; vz=self.V[1]; vphi=self.V[3]
+      z=self.V[0]; phi=self.V[2]
       #spacecraft radius = self.r_0 + z, 
       #assigned each index of self.V to variable name for ease of use and consistency with essay
       #distance via cosine rule, as in q4 of essay
-      return(math.sqrt(self.r_0**2+(self.r_0+z)**2) \
-             -2*self.r_0*(self.r_0+z)*math.cos(phi))
+      return(math.sqrt(self.r_0**2+(self.r_0+z)**2 \
+             -2*self.r_0*(self.r_0+z)*math.cos(phi)))
   
   def post_integration_step(self):
 
@@ -76,18 +78,9 @@ class Gravity(ODE_RK4):
       pass
       
   def min_min(self,t_after=0):
-
-      d_min_min = np.array(self.d_min) #d_min_min is d_min compatible with numpy operations
-      d_flat = d_min_min.flatten('F') #set to 1D array, first half t values, second half d values
-      half_length = int(len(d_flat)/2)
-      t_indexes = np.where(d_flat[0:half_length] >= t_after)[0] #finds indexes of t values after t_after
-      t_values = d_flat[t_indexes[0]:]
-      d_values=d_flat[((t_indexes[0])+half_length):] #list of d's corresponding to t's after t_after
-      
-      min_val_index = np.argmin(d_values)
-
-      return(t_values[min_val_index], d_values[min_val_index]) #finds and returns minimum d value 
-      
-      pass
+      d_min = np.array(self.d_min)
+      d_min = d_min[d_min[:,0] >= t_after]
+      i = np.argmin(d_min[:,1])
+      return(d_min[i,0], d_min[i,1])
 
 
