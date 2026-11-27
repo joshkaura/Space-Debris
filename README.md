@@ -1,6 +1,6 @@
 # Space-Debris
 
-A hand-written RK4 orbit integrator, checked against SGP4 on 2,681 pieces of real debris from the Fengyun-1C, Cosmos 2251 and Iridium 33 breakups, with a drag model tested against real re-entry dates.
+A hand-written RK4 orbit integrator compared with SGP4 on real Fengyun-1C debris, a picture of 2,681 fragments from three breakups, and a drag-decay model tested against real re-entry dates.
 
 ![Debris from three breakups, propagated with SGP4 from CelesTrak elements dated 29 October to 27 November 2026](assets/debris_clouds.gif)
 
