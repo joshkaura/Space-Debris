@@ -1,7 +1,8 @@
 
-from ode_rk4 import *
 import math
 import numpy as np
+
+from .ode_rk4 import ODE_RK4
 
 class Gravity(ODE_RK4):
   def __init__(self,V0=[0], dt=0.1, t0=0,h=0.0):

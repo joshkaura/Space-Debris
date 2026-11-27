@@ -1,7 +1,8 @@
-import gravity
-import matplotlib.pyplot as plt
 import math
 
+import matplotlib.pyplot as plt
+
+from debris import gravity
 
 h = 5e5 # Altitude of reference trajectory
 eq = gravity.Gravity([0,0,0,0],0.1,0,h) # Create gravity instance

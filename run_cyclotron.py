@@ -1,7 +1,6 @@
-from cyclotron import *
-import numpy as np
 import matplotlib.pyplot as plt
-import sys
+
+from debris.cyclotron import CyclotronRK4
 
 x_off = -0.02        # to better center the spiral
 x0= -0.0457 + x_off  # initial x position

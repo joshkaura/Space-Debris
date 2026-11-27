@@ -1,8 +1,9 @@
-import matplotlib.pyplot as plt 
+import matplotlib.pyplot as plt
 import numpy as np
 
+
 class ODE_RK4:
-  """ A class to compute the time evolution of a population using the
+  """ A class to compute the time evolution of a state vector using the
       fourth order Runge-Kutta method.
   """
 
