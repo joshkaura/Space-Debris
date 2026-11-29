@@ -8,7 +8,7 @@ Each dot is one tracked fragment: Fengyun-1C (1,989 objects, orange), Cosmos 225
 
 ## Results
 
-Everything below comes from a run of the commands in "Run it". The first block is the 2022 coursework integrator, unchanged. The rest is new.
+The first block is the 2022 coursework integrator, unchanged. The rest is new.
 
 ### The integrator
 
@@ -31,7 +31,7 @@ The same orbit and cyclotron numbers are now asserted in `tests/`, along with th
 
 ### My integrator against SGP4
 
-I took SGP4's position and velocity at the element epoch for three Fengyun-1C fragments and integrated them for three days with `Orbit3D` (`debris/orbit3d.py`): my RK4 class on a 3D point-mass Earth, with J2 and drag as options, dt = 10 s. SGP4 is the reference only in the sense that it is what the catalogue uses; it is not truth. Distance from the SGP4 position, in km, after 1 day and after 3 days:
+I took SGP4's position and velocity at the element epoch for three Fengyun-1C fragments and integrated them for three days with `Orbit3D` (`debris/orbit3d.py`): my RK4 class on a 3D point-mass Earth, with J2 and drag as options, dt = 10 s. SGP4 is the reference only because the catalogue uses it; it isn't ground truth. Distance from the SGP4 position, in km, after 1 day and after 3 days:
 
 | Object (perigee) | Two-body | + J2 | + J2 and drag (MSIS) | + J2 and drag, speed matched on day 1 |
 |---|---|---|---|---|
@@ -41,11 +41,9 @@ I took SGP4's position and velocity at the element epoch for three Fengyun-1C fr
 
 ![Distance between my RK4 positions and SGP4 over three days, for three objects and four model variants](assets/rk4_vs_sgp4.png)
 
-What this shows:
-
 - J2 matters most. Without it the error is thousands of kilometres after three days, because the orbit plane turns by about a degree a day and the perigee by more. Adding it cuts the 857 km error by a factor of about 700.
 - Drag matters only for the 276 km object (475 km against 724 km). Its B comes from the element set's B* (B = 12.74 x B*, m²/kg), and I don't know how good that is. The 735 km and 857 km objects have a B* too small to matter over three days.
-- Over 97% of the remaining error is along-track, the direction the orbit is travelling: I'm early or late on the same path rather than on a different one. That is what a small mean-motion mismatch looks like. SGP4 starts from its own osculating state; the mean elements it propagates are not the same thing, and it carries J3, J4 and short-period terms that I leave out.
+- Over 97% of the remaining error is along-track, the direction the orbit is travelling: I'm early or late on the same path. That is what a small mean-motion mismatch looks like. SGP4 starts from its own osculating state; the mean elements it propagates are not the same thing, and it carries J3, J4 and short-period terms that I leave out.
 - The last column tests that reading. One scalar, the initial speed, is fitted to SGP4's first day, and days 2 and 3 are then compared. For the 735 km object the speed changes by a factor of 1 - 7.2e-6 (about 5 cm/s) and the three-day error falls from 41 km to 1.9 km. The day-1 figure is in-sample, the day-3 figure is not. I haven't separated how much of the remaining 1 to 2 km is J3/J4, short-period terms or SGP4's own drag model.
 - For the 276 km object the speed fit doesn't rescue it (343 km), which points at the drag model: B from B* and a density averaged over the globe are probably too crude for an object that low. I haven't isolated which.
 
@@ -67,7 +65,7 @@ The piecewise fit reproduces the table, but the table is only one atmosphere. MS
 
 `debris/decay.py` predicts how long an object takes to come down. It integrates the orbit-averaged drag rates da/dt and de/dt (from the Gauss equations, 64 points round the orbit) with my RK4 class, using MSIS density with the Sun's observed F10.7 and Ap up to the end of the forecast in CelesTrak's space-weather file (9 January 2027 here). It stops when perigee reaches 120 km.
 
-The test set is a rule, not a pick: every rocket body in CelesTrak's SATCAT launched since 1 June 2025 that decayed 40 to 500 days after launch and was last seen in a low orbit (apogee 400 km or less). That gives 24 objects, of which 23 have a first element set in CelesTrak (the 24th returns a 404). Each is propagated from its first element set and the predicted decay is compared with the SATCAT decay date. Ballistic coefficient B is the unknown, and I tried two ways to get it from that same first element set:
+The test set is defined by a rule: every rocket body in CelesTrak's SATCAT launched since 1 June 2025 that decayed 40 to 500 days after launch and was last seen in a low orbit (apogee 400 km or less). That gives 24 objects, of which 23 have a first element set in CelesTrak (the 24th returns a 404). Each is propagated from its first element set and the predicted decay is compared with the SATCAT decay date. Ballistic coefficient B is the unknown, and I tried two ways to get it from that same first element set:
 
 - from its B* (B = 12.74 x B*);
 - from its MEAN_MOTION_DOT, by choosing B so my averaged da/dt matches the decay rate that field implies at the epoch.
@@ -81,7 +79,7 @@ Both leave four of the 23 with B of zero or less, which can't be predicted.
 
 ![Predicted against actual days from first element set to decay for 23 rocket bodies](assets/decay_check.png)
 
-So drag-driven decay works to within a factor of two for about half the objects when B is taken from the rate of decay, and the B* route is worse: it systematically overestimates the lifetime, which is what a too-small B would do (SGP4's B* absorbs SGP4's own density model, so converting it to a different atmosphere isn't clean). The scatter is large. The objects are tumbling stages whose area changes, first element sets are the least reliable of a stage's life, and decay times of 40 to 100 days run through a changing solar cycle. SATCAT's decay date is the day tracking ended, and my 120 km criterion is within about a day of that. Fitting B to the first element set means the test checks the altitude and solar-activity dependence of the model, not its absolute density.
+So drag-driven decay works to within a factor of two for about half the objects when B is taken from the rate of decay, and the B* route is worse: it systematically overestimates the lifetime, which is what a too-small B would do (SGP4's B* absorbs SGP4's own density model, so converting it to a different atmosphere isn't clean). The scatter is large. The objects are tumbling stages whose area changes, first element sets are the least reliable of a stage's life, and decay times of 40 to 100 days run through a changing solar cycle. SATCAT's decay date is the day tracking ended, and my 120 km criterion is within about a day of that. Fitting B to the first element set means the test checks the model's altitude and solar-activity dependence and leaves its absolute density untested.
 
 I first tried the Cosmos 2251 and Fengyun-1C fragments that SATCAT lists as decayed in 2025 and 2026. Their first element sets are from November 2020, and for the four I tested my model could not bring them down even with B* multiplied by 8, while SATCAT's last perigees for most of them were 400 to 640 km. I suspect these are administrative decays of lost objects, not drag, and I dropped them without investigating further.
 
